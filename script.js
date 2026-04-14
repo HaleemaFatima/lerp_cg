@@ -1,8 +1,8 @@
 const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
+const ctx = canvas.getContext("2d"); //ctx is the drawing tool used to draw shape. 2d rendering conext
 
 let mode = "A";
-let A = [];
+let A = []; // arrays to store points of each shape
 let B = [];
 
 function setMode(m) {
@@ -10,18 +10,20 @@ function setMode(m) {
 }
 
 canvas.addEventListener("click", (e) => {
-  const rect = canvas.getBoundingClientRect();
+  const rect = canvas.getBoundingClientRect(); //get canvas position on screen 
 
   const point = {
-    x: e.clientX - rect.left,
+    x: e.clientX - rect.left, //canvas coordinates 
     y: e.clientY - rect.top
   };
 
-  if (mode === "A") A.push(point);
+  if (mode === "A") A.push(point); //add points to selected shape 
   if (mode === "B") B.push(point);
 
   draw();
 });
+
+//LERP FUNCTION :
 
 function lerp(a, b, t) {
   return a * (1 - t) + b * t;
@@ -30,12 +32,12 @@ function lerp(a, b, t) {
 function interpolate(t) {
   if (A.length === 0 || B.length === 0) return [];
 
-  let n = Math.min(A.length, B.length);
+  let n = Math.min(A.length, B.length); //matches same no of pointss
   let result = [];
 
   for (let i = 0; i < n; i++) {
     result.push({
-      x: lerp(A[i].x, B[i].x, t),
+      x: lerp(A[i].x, B[i].x, t), //interpolates each point 
       y: lerp(A[i].y, B[i].y, t)
     });
   }
@@ -71,7 +73,7 @@ function drawPoints(shape, color) {
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  const t = parseFloat(document.getElementById("slider").value);
+  const t = parseFloat(document.getElementById("slider").value); //gets interpolate value 
   const mid = interpolate(t);
 
   // Draw shapes
@@ -85,7 +87,7 @@ function draw() {
   drawPoints(mid, "green");
 }
 
-document.getElementById("slider").addEventListener("input", draw);
+document.getElementById("slider").addEventListener("input", draw); //when slider moves the shape redraws
 
 function resetAll() {
   A = [];
